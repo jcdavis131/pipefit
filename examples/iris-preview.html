@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>Pipefit diagnostic</title><style>
+body{font-family:ui-monospace,monospace;margin:2rem;max-width:760px}
+table{border-collapse:collapse}td,th{border:1px solid #999;padding:.3rem .6rem}
+.bar{height:10px}.conf{background:#888}.acc{background:#2a7}
+.bin{display:flex;gap:.5rem;align-items:center;margin:.2rem 0}
+.bin .bar{flex:none;width:200px;position:relative}
+code{background:#eee;padding:.2rem .4rem}</style></head><body>
+<h1>Pipefit diagnostic preview</h1>
+<p><code>data:csv=examples/iris.csv,target=species,features=sepal_length+sepal_width+petal_length+petal_width | split:test=0.25,seed=7,stratify | impute:median | scale:standard | model:logreg(C=1.0) | eval:acc,f1,ece</code></p>
+<p>backend=stdlib-fallback source=csv:examples/iris.csv rows=150
+train=114 test=36 leakage: transformers fit on train only</p>
+<h2>Metrics</h2><table><tr><td>n</td><td>36</td></tr><tr><td>accuracy</td><td>1.0000</td></tr><tr><td>majority_baseline</td><td>0.3333</td></tr><tr><td>f1_macro</td><td>1.0000</td></tr><tr><td>logloss</td><td>0.2405</td></tr><tr><td>ece</td><td>0.1980</td></tr></table><h2>Confusion (rows=true)</h2><table><tr><th></th><th>setosa</th><th>versicolor</th><th>virginica</th></tr><tr><th>setosa</th><td>12</td><td>0</td><td>0</td></tr><tr><th>versicolor</th><td>0</td><td>12</td><td>0</td></tr><tr><th>virginica</th><td>0</td><td>0</td><td>12</td></tr></table><h2>Calibration (conf vs acc per bin) ECE=0.1980</h2><div class='bin'><span>0.5</span><div class='bar conf' style='width:56%'></div><div class='bar acc' style='width:100%'></div><span>n=6</span></div><div class='bin'><span>0.6</span><div class='bar conf' style='width:64%'></div><div class='bar acc' style='width:100%'></div><span>n=4</span></div><div class='bin'><span>0.7</span><div class='bar conf' style='width:76%'></div><div class='bar acc' style='width:100%'></div><span>n=7</span></div><div class='bin'><span>0.8</span><div class='bar conf' style='width:83%'></div><div class='bar acc' style='width:100%'></div><span>n=5</span></div><div class='bin'><span>0.9</span><div class='bar conf' style='width:96%'></div><div class='bar acc' style='width:100%'></div><span>n=14</span></div>
+<p>Agent-inspectable: no GPU, no JS, numbers above are the whole story.</p>
+</body></html>

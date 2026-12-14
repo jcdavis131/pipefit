@@ -1,0 +1,1 @@
+data:csv=examples/iris.csv,target=species,features=sepal_length+sepal_width+petal_length+petal_width | split:test=0.25,seed=7,stratify | impute:median | scale:standard | model:logreg(C=1.0) | eval:acc,f1,ece

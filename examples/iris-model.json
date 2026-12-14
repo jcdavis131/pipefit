@@ -1,0 +1,167 @@
+{
+  "format": "pipefit-json-v1",
+  "script": "data:csv=examples/iris.csv,target=species,features=sepal_length+sepal_width+petal_length+petal_width | split:test=0.25,seed=7,stratify | impute:median | scale:standard | model:logreg(C=1.0) | eval:acc,f1,ece",
+  "backend": "stdlib-fallback",
+  "metrics": {
+    "n": 36,
+    "accuracy": 1.0,
+    "majority_baseline": 0.3333333333333333,
+    "f1_macro": 1.0,
+    "labels": [
+      "setosa",
+      "versicolor",
+      "virginica"
+    ],
+    "confusion": {
+      "setosa": {
+        "setosa": 12,
+        "versicolor": 0,
+        "virginica": 0
+      },
+      "versicolor": {
+        "setosa": 0,
+        "versicolor": 12,
+        "virginica": 0
+      },
+      "virginica": {
+        "setosa": 0,
+        "versicolor": 0,
+        "virginica": 12
+      }
+    },
+    "logloss": 0.24052797832986983,
+    "ece": 0.19798286724439484,
+    "calibration_bins": [
+      {
+        "bin": 0,
+        "n": 0,
+        "conf": null,
+        "acc": null
+      },
+      {
+        "bin": 1,
+        "n": 0,
+        "conf": null,
+        "acc": null
+      },
+      {
+        "bin": 2,
+        "n": 0,
+        "conf": null,
+        "acc": null
+      },
+      {
+        "bin": 3,
+        "n": 0,
+        "conf": null,
+        "acc": null
+      },
+      {
+        "bin": 4,
+        "n": 0,
+        "conf": null,
+        "acc": null
+      },
+      {
+        "bin": 5,
+        "n": 6,
+        "conf": 0.5613907748644831,
+        "acc": 1.0
+      },
+      {
+        "bin": 6,
+        "n": 4,
+        "conf": 0.6444540474461822,
+        "acc": 1.0
+      },
+      {
+        "bin": 7,
+        "n": 7,
+        "conf": 0.7555570328054111,
+        "acc": 1.0
+      },
+      {
+        "bin": 8,
+        "n": 5,
+        "conf": 0.8320849253968797,
+        "acc": 1.0
+      },
+      {
+        "bin": 9,
+        "n": 14,
+        "conf": 0.9626522916862773,
+        "acc": 1.0
+      }
+    ]
+  },
+  "model": {
+    "name": "logreg",
+    "transforms": [
+      "impute",
+      "scale"
+    ],
+    "classes": [
+      "setosa",
+      "versicolor",
+      "virginica"
+    ],
+    "weights": [
+      [
+        -0.7592117534659835,
+        0.7859876033826699,
+        -1.2274673682052064,
+        -1.1510211809822941
+      ],
+      [
+        0.18531524299107083,
+        -0.5226786018716638,
+        0.09200894600258183,
+        -0.2532530064556071
+      ],
+      [
+        0.5738965104749133,
+        -0.26330900151100717,
+        1.1354584222026247,
+        1.4042741874379014
+      ]
+    ],
+    "bias": [
+      -0.41180065558291257,
+      1.005909889530662,
+      -0.5941092339477498
+    ],
+    "impute_fill": [
+      5.8,
+      3.0,
+      4.35,
+      1.35
+    ],
+    "scale": {
+      "kind": "standard",
+      "mu": [
+        5.868421052631579,
+        3.062280701754386,
+        3.7973684210526315,
+        1.2087719298245616
+      ],
+      "sd": [
+        0.8667660998432556,
+        0.4435483618239397,
+        1.7904454275900756,
+        0.7641715389665145
+      ],
+      "lo": [
+        4.3,
+        2.0,
+        1.0,
+        0.1
+      ],
+      "hi": [
+        7.9,
+        4.4,
+        6.9,
+        2.5
+      ]
+    }
+  }
+}
